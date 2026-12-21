@@ -1,6 +1,6 @@
 # Sistema de venta de libros (BookShop)
 
-Backend en Java de una tienda de libros en línea. Lo desarrollamos en equipo de 6 personas para el curso Programación 3 de la PUCP (ciclo 2026-2).
+Backend en Java de una tienda de libros en línea. Proyecto universitario en equipo de 6 personas (PUCP, 2026).
 
 El sistema cubre el registro de usuarios por roles (administrador y cliente), el catálogo con búsqueda y filtros, el carrito, un pago simulado, el registro del pedido, comprobantes y reportes para el administrador. También tiene sugerencias de libros y una parte social para seguir a otros usuarios y ver sus listas.
 
@@ -79,4 +79,4 @@ Los archivos `db.properties` están en el `.gitignore` y no se suben al reposito
 
 ## Equipo
 
-Proyecto grupal del curso Programación 3, PUCP 2026-2. Este repositorio contiene el backend; el frontend se hizo por separado.
+Proyecto universitario en equipo de 6 personas (PUCP, 2026). Este repositorio contiene el backend; el frontend se hizo por separado.
