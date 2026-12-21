@@ -1,0 +1,107 @@
+Código: RF01
+Requisito: Registro y autenticación de usuarios por roles
+Módulo: Módulo de Usuario
+Descripción: El sistema permitirá el registro de usuarios en la plataforma (con correo electrónico y contraseña) asignando un rol específico (Administrador o Cliente). Si un usuario desactivado vuelve a registrarse con su correo, se reactivará su cuenta. Además, el sistema permitirá a ambos tipos de usuario iniciar y cerrar sesión.
+Prioridad: Alta
+
+Código: RF02
+Requisito: Gestión de perfil
+Módulo: Módulo de Usuario
+Descripción: El sistema permitirá a los usuarios autenticados editar sus datos personales (nombre, apellidos y fecha de nacimiento), así como gestionar sus direcciones de envío registradas. Adicionalmente, podrán agregar, guardar y gestionar métodos de pago para agilizar futuros procesos de compra sin necesidad de registrarlos nuevamente en cada transacción.
+Prioridad: Media
+
+Código: RF03
+Requisito: Visualización del historial y seguimiento de pedidos
+Módulo: Módulo de Usuario
+Descripción: El sistema permitirá a los usuarios autenticados consultar su historial y el detalle de sus pedidos, incluyendo los productos adquiridos, la fecha y el estado de cada pedido, así como descargar el comprobante en PDF. El estado del envío avanzará de forma simulada a lo largo del tiempo desde «en almacén» hasta «en camino» y «entregado».
+Prioridad: Alta
+
+Código: RF04
+Requisito: Visualización del catálogo y detalle de productos
+Módulo: Catálogo de Productos
+Descripción: El sistema permitirá visualizar el catálogo de productos disponibles con información como título, autor, precio y categoría. Al seleccionar un producto, se mostrarán además su sinopsis, ISBN, stock disponible y reseñas para facilitar la decisión de compra.
+Prioridad: Alta
+
+Código: RF05
+Requisito: Búsqueda y filtrado de productos
+Módulo: Catálogo de Productos
+Descripción: El sistema permitirá buscar y filtrar productos dentro del catálogo mediante criterios como nombre del producto, categoría, rango de precio y autor, facilitando una navegación rápida y personalizada.
+Prioridad: Media
+
+Código: RF06
+Requisito: Gestión del carrito de compras
+Módulo: Módulo de Carrito de Compras
+Descripción: El sistema permitirá al usuario agregar productos al carrito, modificar sus cantidades y eliminar productos. Antes de proceder al pago, podrá visualizar un resumen del pedido con los productos seleccionados, cantidades, dirección de envío y monto total.
+Prioridad: Alta
+
+Código: RF07
+Requisito: Gestión administrativa del catálogo, inventario y reportes
+Módulo: Módulo de Usuario
+Descripción: El sistema permitirá a los usuarios con rol de Administrador realizar el mantenimiento del catálogo de productos (agregar, modificar o eliminar libros), actualizar las cantidades del inventario y acceder a los reportes de ventas y actividad de la plataforma.
+Prioridad: Alta
+
+Código: RF08
+Requisito: Reseñas y comentarios en productos
+Módulo: Catálogo de Productos
+Descripción: El sistema permitirá al usuario ingresar una reseña de un producto, elegir una puntuación en estrellas y agregar un comentario de texto.
+Prioridad: Media
+
+Código: RF09
+Requisito: Sugerencia de productos relacionados
+Módulo: Módulo de Sugerencias
+Descripción: El sistema mostrará al usuario productos relacionados o complementarios basados en los artículos añadidos al carrito, para enriquecer la experiencia de compra y facilitar el descubrimiento de nuevos productos.
+Prioridad: Media
+
+Código: RF10
+Requisito: Recomendaciones personalizadas basadas en historial de compras
+Módulo: Módulo de Sugerencias
+Descripción: El sistema generará recomendaciones de productos para el usuario autenticado basadas en sus compras previas y las mostrará en una sección destacada. Si no existe historial suficiente, mostrará como alternativa productos mejor valorados o más vendidos.
+Prioridad: Alta
+
+Código: RF11
+Requisito: Recomendaciones de los productos más vendidos
+Módulo: Módulo de Sugerencias
+Descripción: El sistema mostrará una sección de productos destacados basada en los artículos más vendidos de la plataforma durante un período reciente. Cualquier usuario, incluso sin sesión iniciada, podrá verla y la lista se actualizará periódicamente según las ventas registradas.
+Prioridad: Media
+
+Código: RF12
+Requisito: Simulación de procesamiento de pago
+Módulo: Módulo de Pago
+Descripción: El sistema simulará el procesamiento del pago sin integrarse con pasarelas externas reales. El usuario seleccionará un método de pago guardado previamente o uno nuevo, y el sistema devolverá un resultado de éxito o rechazo basado en una probabilidad de fallo aleatoria predefinida.
+Prioridad: Alta
+
+Código: RF13
+Requisito: Confirmación transaccional y registro de pedido
+Módulo: Módulo de Pago
+Descripción: Si la simulación de pago es exitosa, el sistema registrará el pedido con estado inicial «en almacén», descontará el stock de los productos adquiridos, generará un identificador único para la transacción y creará un código QR asociado al pedido. Si el pago falla, no registrará el pedido e informará al usuario para que pueda volver a intentarlo.
+Prioridad: Alta
+
+Código: RF14
+Requisito: Generación de comprobante de compra
+Módulo: Módulo de Reportes
+Descripción: Después de un pago exitoso, el sistema generará un comprobante con los productos adquiridos, cantidades, dirección de envío, método de pago utilizado y monto total. Incluirá un código QR para la verificación y el seguimiento del pedido y podrá descargarse en formato PDF.
+Prioridad: Alta
+
+Código: RF15
+Requisito: Reporte de productos ordenado por el monto total
+Módulo: Módulo de Reportes
+Descripción: El sistema permitirá al administrador visualizar un reporte de productos ordenado por el monto total generado en un período de tiempo, por ejemplo un mes, mostrando además la cantidad vendida y la categoría del producto.
+Prioridad: Media
+
+Código: RF16
+Requisito: Reporte de usuarios ordenado por el monto gastado
+Módulo: Módulo de Reportes
+Descripción: El sistema permitirá al administrador visualizar un reporte de todos los usuarios ordenado por el total gastado durante un período de un mes, mostrando además el tiempo en la aplicación y la categoría más comprada.
+Prioridad: Media
+
+Código: RF17
+Requisito: Búsqueda y seguimiento de usuarios
+Módulo: Módulo de Usuario
+Descripción: El usuario autenticado podrá buscar usuarios activos por nombre y apellidos, seguirlos, dejar de seguirlos y consultar sus seguidores y usuarios seguidos. El sistema no permitirá que un usuario se siga a sí mismo.
+Prioridad: Media
+
+Código: RF18
+Requisito: Gestión y descubrimiento de libros deseados y favoritos
+Módulo: Módulo de Usuario
+Descripción: El usuario autenticado podrá agregar y quitar libros de sus listas de deseados y favoritos; un mismo libro podrá estar en ambas listas. También podrá consultar las listas de los usuarios que sigue y agregar cualquiera de sus libros disponibles a sus propias listas, sin modificar las listas del otro usuario.
+Prioridad: Media

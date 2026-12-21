@@ -1,0 +1,7 @@
+# Las pruebas usan un driver falso que solo acepta el host "unit-test".
+# No se conectan a ninguna base real.
+db.host=unit-test
+db.port=3306
+db.schema=TU_ESQUEMA
+db.user=TU_USUARIO
+db.password=TU_PASSWORD

@@ -1,0 +1,5 @@
+db.host=localhost
+db.port=3306
+db.schema=TU_ESQUEMA
+db.user=TU_USUARIO
+db.password=TU_PASSWORD
