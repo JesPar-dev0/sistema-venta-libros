@@ -1,15 +1,20 @@
 # Sistema de venta de libros (BookShop)
 
-Backend en Java de una tienda de libros en línea. Proyecto universitario en equipo de 6 personas (PUCP, 2026).
+Backend en Java y MySQL de una tienda de libros en línea: catálogo, carrito, pago, pedidos, comprobantes y reportes para el administrador.
 
-El sistema cubre el registro de usuarios por roles (administrador y cliente), el catálogo con búsqueda y filtros, el carrito, un pago simulado, el registro del pedido, comprobantes y reportes para el administrador. También tiene sugerencias de libros y una parte social para seguir a otros usuarios y ver sus listas.
+Proyecto universitario en equipo de 6 (PUCP, 2026). Este repositorio tiene el backend; el frontend se hizo aparte.
+
+![Modelo de datos](docs/modelo-datos.svg)
 
 ## Mi parte
 
-- **Módulo de pago.** La compra se confirma solo si el pago simulado pasa. `PagoSimulado` rechaza el pago con una probabilidad configurable (10 % por defecto) y `CompraBusiness` registra el pedido, descuenta el stock y guarda el pago (y el método de pago si es nuevo) dentro de una misma operación de negocio. Si el pago falla, no se guarda nada y el usuario puede volver a intentarlo.
-- **Consultas SQL de usuarios y ventas en MySQL.** Son las consultas de las que salen los reportes: pedidos por período (`PedidoDAOImpl.listarPorPeriodo`), usuarios con más gasto en un período (`UsuarioDAOImpl.listarMejores`) y el listado paginado de usuarios. Con esos datos `ReporteBusiness` arma el reporte de productos ordenado por monto vendido y el reporte de usuarios ordenado por monto gastado en el mes, con su categoría más comprada.
+- **El pago y la compra.** Una compra solo se confirma si el pago pasa. `CompraBusiness` registra el pedido, descuenta el stock y guarda el pago en una sola transacción: si el pago se rechaza, no queda nada a medias y el cliente puede intentarlo de nuevo. El pago es simulado (`PagoSimulado`) y se rechaza con una probabilidad configurable, 10 % por defecto, para probar ese caso.
+- **Las consultas SQL de los reportes.** Pedidos por período, clientes que más gastaron en un período y el listado paginado de usuarios. Con eso `ReporteBusiness` arma el ranking de libros por monto vendido y el de clientes por monto gastado en el mes, con su categoría favorita.
 
-Archivos principales:
+En el diagrama, las tablas en azul son las que usan esas dos partes. Se genera desde el DDL real con `python3 docs/generar_er.py`.
+
+<details>
+<summary>Archivos de mi parte</summary>
 
 - `Business/src/main/java/me/Business/venta/PagoSimulado.java`
 - `Business/src/main/java/me/Business/venta/CompraBusiness.java`
@@ -18,7 +23,29 @@ Archivos principales:
 - `DAO/src/main/java/me/DAO/usuario/UsuarioDAOImpl.java`
 - `Business/src/main/java/me/Business/reporte/ReporteBusiness.java`
 
-## Funcionalidades
+</details>
+
+## Cómo correrlo
+
+Necesitas JDK 21, Maven y MySQL 8.
+
+1. Crea un esquema y ejecuta `DAO/src/main/resources/DDL.sql` (y `registers.sql` si quieres datos de prueba).
+2. Copia la configuración de ejemplo y pon tus datos de conexión:
+
+   ```bash
+   cp DBManager/src/main/resources/db.properties.example DBManager/src/main/resources/db.properties
+   ```
+
+3. Compila:
+
+   ```bash
+   mvn clean install
+   ```
+
+Los `db.properties` están en el `.gitignore` y no se suben.
+
+<details>
+<summary>Funcionalidades</summary>
 
 Tomadas de `Requirements.txt`:
 
@@ -37,15 +64,16 @@ Tomadas de `Requirements.txt`:
 | RF15, RF16 | Reportes de productos por monto vendido y de usuarios por monto gastado |
 | RF17, RF18 | Seguir usuarios y listas de libros deseados y favoritos |
 
-## Tecnologías
+</details>
+
+<details>
+<summary>Tecnologías y estructura</summary>
 
 - Java 21
 - Maven (proyecto multimódulo)
 - MySQL 8 (driver `mysql-connector-j`)
 - JasperReports para los comprobantes en PDF
 - JUnit 5, Mockito y H2 para pruebas
-
-## Estructura
 
 ```
 BookShop
@@ -56,27 +84,6 @@ BookShop
 └── App         Programa de consola para probar el modelo
 ```
 
-## Cómo compilar
+Para las pruebas de `DBManager` copia también `DBManager/src/test/resources/db.properties.example` como `db.properties` en la misma carpeta. Esas pruebas usan un driver falso y no se conectan a ninguna base.
 
-Necesitas JDK 21 y Maven.
-
-```bash
-mvn clean install
-```
-
-## Configurar la base de datos
-
-1. Crea un esquema en MySQL y ejecuta `DAO/src/main/resources/DDL.sql`. Si quieres datos de prueba, ejecuta luego `registers.sql`.
-2. Copia el archivo de ejemplo y pon tus datos de conexión:
-
-   ```bash
-   cp DBManager/src/main/resources/db.properties.example DBManager/src/main/resources/db.properties
-   ```
-
-3. Para las pruebas de `DBManager` copia también `DBManager/src/test/resources/db.properties.example` como `db.properties` en la misma carpeta. Esas pruebas usan un driver falso y no se conectan a ninguna base.
-
-Los archivos `db.properties` están en el `.gitignore` y no se suben al repositorio.
-
-## Equipo
-
-Proyecto universitario en equipo de 6 personas (PUCP, 2026). Este repositorio contiene el backend; el frontend se hizo por separado.
+</details>
